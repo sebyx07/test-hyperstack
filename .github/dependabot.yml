@@ -1,0 +1,13 @@
+# Security updates only (version updates stay off: open-pull-requests-limit 0).
+# node-forge 0.9.0 arrives via webpack-dev-server 3.8.2 -> selfsigned 1.10.7, which pins it exactly,
+# so the security update can never resolve and every run fails. It is a dev-server-only dependency;
+# it moves when webpacker / webpack-dev-server is upgraded, not through Dependabot.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/test-todo"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: "node-forge"
